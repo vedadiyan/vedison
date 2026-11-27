@@ -2,6 +2,8 @@
 
 Attach this file **and `vedison-image-kit.zip`** at the start of the new chat and say: "Continue working on my Framer site using this handoff. Use the image kit for any new images."
 
+> **Updated 2026-11-27.** Sections 1–9 are the original handoff. Where they conflict with **sections 10–14** (added after the blue-theme work), **10–14 win**. In particular the project ID, live URL and palette in sections 1 and 8 are out of date.
+
 ---
 
 ## 1. Project
@@ -10,13 +12,13 @@ Attach this file **and `vedison-image-kit.zip`** at the start of the new chat an
 |---|---|
 | Owner | Pouya Vedadiyan (GitHub: Vedadiyan), born 1987 |
 | Business | Vedison: engineering studio (platform, cloud, software, AI, data engineering, support, OSS Premium) |
-| Framer project ID | `DTeMX2Rh3VNuhT7Uvaac` (main branch) |
-| Live URL | https://vedison.framer.website |
+| Framer project ID | ~~`DTeMX2Rh3VNuhT7Uvaac`~~ (archived). **Current: `FSoDxey3rTuC0e4FGTca` ("Vedison (current)")**. See section 10. |
+| Live URL | https://vedison.io (production, per `api.publishing.status()` on 2026-11-27) |
 | Domain | Registered at Namecheap; not connected yet (needs a paid Framer plan) |
 | Form email | pouya.vedadiyan@gmail.com |
 | Publishing | The user publishes manually. Never auto-publish. |
 
-Open with Framer `open_project` → `DTeMX2Rh3VNuhT7Uvaac`. Session handles expire, so get a new one.
+Open with Framer `open_project` → `FSoDxey3rTuC0e4FGTca` (the old ID is archived). Session handles expire, so get a new one. Check the active branch before editing (section 10).
 
 ---
 
@@ -118,7 +120,7 @@ Grid `TwjC4XBc0`: 4 columns on desktop, 2 on tablet, 1 on phone; card `l3IB42AZ1
 2. **Verify form email** in Framer.
 3. **Blog auto-publish**: approve an hourly automation or pick a plugin.
 4. **Software Engineering card** on /features still says "Go, C#, and TypeScript". Asked whether to change it to the full language list. No answer yet.
-5. **Custom domain** (Namecheap): upgrade the plan → Site Settings → Domains → add 2 A records (`@`, IPs shown by Framer) + CNAME `www` → `sites.framer.app` in Namecheap Advanced DNS; remove the parking records; republish. That also removes the "Made in Framer" badge.
+5. ~~**Custom domain**~~ **Done**: production is now https://vedison.io. (Original steps: upgrade the plan → Site Settings → Domains → add 2 A records (`@`, IPs shown by Framer) + CNAME `www` → `sites.framer.app` in Namecheap Advanced DNS; remove the parking records; republish. That also removes the "Made in Framer" badge.)
 6. The user should confirm the security promises on /features are accurate (e.g. "your data never leaves your control", "priority security fixes and advisories").
 7. Publish to make all pending changes live.
 
@@ -129,6 +131,8 @@ Grid `TwjC4XBc0`: 4 columns on desktop, 2 on tablet, 1 on phone; card `l3IB42AZ1
 All images on the site are **hand-built SVG "UI mockups"**: dark product screens with orange highlights. No photos, no people, no stock illustration, no 3D renders, no gradients except a faint orange glow. The kit (`vedison-image-kit.zip`) has the generator scripts, every live image as an SVG sample, and `reference-sheet.png` showing them all side by side. **Open the reference sheet and copy the nearest existing image before drawing a new one.**
 
 ### 8.1 Palette (use only these)
+
+> **Main branch / CMS covers only.** The blue branch uses the blue palette in **section 11**. Use orange only for work on main or for CMS covers until the user approves recolouring them.
 | Role | Hex | Framer token |
 |---|---|---|
 | Page background | `#0C0C0C` | Night Sky – 01 |
@@ -217,3 +221,146 @@ All images on the site are **hand-built SVG "UI mockups"**: dark product screens
 - Icons component `zK_tinQJB` ("Global Components/icons"): set `$control__variant` to the variant id looked up by name (e.g. shield-check, clock-01, compass-01, code-circle-01, book-03, copy-03…).
 - Linter warnings like "Component variant does not match its breakpoint" on icons and negative "siblings too close" spacing are pre-existing false positives.
 - Creating automations was blocked once by the permission check. It needs the user's explicit consent.
+
+---
+
+## 10. Current project, branches and URLs (as of 2026-11-27)
+
+| Item | Value |
+|---|---|
+| Project | `FSoDxey3rTuC0e4FGTca` "Vedison (current)". Find it with `list_projects` if unsure. The old `DTeMX2Rh3VNuhT7Uvaac` is archived. |
+| Node IDs | The current project is a copy of the old one, so the page/component IDs in sections 3–9 still match (e.g. home `augiA20Il` / `ST5qNPzGj`, footer `hvgDmQ29g`, services `Cf5t0MizS`). **Forms differ**: contact form `uOBHKf9OM`, careers form `NAKmrP_sg` (both recreated, see 12.3). |
+| Production | https://vedison.io (custom domain is now live) |
+| Branch preview | https://sleepy-narwhal-997656--blue-mh4680dp8.framer.app (the blue work) |
+| Branches seen on 2026-11-27 14:10 | `main`, `backup`, `stable`, **`blue-stable` (`xso390xii`)**, `neon-facet` (`rjyt722pi`, based on blue-stable). The original blue branch id `mh4680dp8` is **no longer listed**; the open session was on `blue-stable`, which contains all the blue work below. **Ask the user which branch to continue on before editing.** |
+
+**Branch rules from the user:** all theme work happens on the blue branch; **leave main untouched**; **merge only when explicitly asked**; **never publish** (the user publishes, including branch previews). Branch previews only update after the user republishes them, so "it still looks the same" usually means "not republished yet".
+
+---
+
+## 11. Blue theme (blue branch only)
+
+Black + Framer-style neon blue **#0099FF**. Main still has the orange theme.
+
+### 11.1 Colour tokens
+| Token | Id | Value |
+|---|---|---|
+| Primary – 01 | `a2d04faf-0712-4f33-98a8-79238672ac13` | `#0099FF` |
+| Primary – 02 | `7799e443-ba13-4ff8-a9c1-3b6894a5e7fb` | `#0077E6` |
+| Primary – Text (links) | `WwxMCtjK1` | `#0099FF` |
+| Button – Fill | `UsUAQJYHA` | `#006FD6` (white text, 4.95:1 contrast) |
+| Button – Hover | `BETD9FasK` | `#0066CC` |
+| Night Sky – 00 | `qbB2HLARh` | `rgb(9,9,9)`: "Why Vedison?" header `XNCKaHlcI` and the home CTA |
+| fixed (page bg) | `4f0fe7c2-b2e3-44fa-974f-2d9dc335cd13` | `#0C0C0C` |
+| Night Sky – 01 | `c72dfda2-3545-4448-ac69-5d0f7179395f` | `#0C0C0C` |
+
+**Never change the background colours.** The user was very clear: a colour is not a bug. Changing them to #000 to fix a rendering issue was rejected and reverted.
+
+### 11.2 Image palette (SVGs on blue)
+- Accent `#0099FF` (Framer stores it as `#09F` inside SVGs, so match both); values/numbers `#AED6FE`; mid `#0375C4`; dim `#015591`; deep `#022F54`.
+- Success green (palette option "C", approved): `#56F487`, bar `#266739`, bg `#152D1A`, pale `#BAF6C5`.
+- Error red: `#F16F78`, bg `#3A1D1E`.
+- Buttons drawn inside images (Approve/Apply): `#006FD6`.
+- Neon glow is allowed on image highlights only: SVG filter id `vneon` (feGaussianBlur, `color-interpolation-filters="sRGB"`), on about 13 highlight elements. **No glow on real buttons** (the user rejected it).
+- Recreated assets have **transparent canvases** (no background rect).
+- Greys, text colours, fonts and layout rules from section 8 are unchanged.
+
+### 11.3 What is blue and what is not
+- Blue: all site images, nav dropdown cards (`$control__yK67o8ili` on the nav card instances points to the SVGs: call `AI2bHbI5opWDPAwVjaWNLD5WaI`, whoami `TeSrpACNoUQWn8zAQbBqYjFexRs`, repos `uTcEkvtm6HOvdxBSCThcQwx0Xks`), buttons (`R6RcnXCS2` primary + hover `gKkt9HkLp`, contact `vrrMcnVai`, careers `jBM4vQoPc`, newsletter `ohEUdELqa`), links, button hovers (old hard-coded orange hovers 194,58,4 / 217,65,4 / 219,64,2 were replaced; scan for warm hues after any import).
+- Not blue yet: **CMS covers (project + blog)**. "DO NOT CHANGE ANYTHING IN THE CMS" until the user says so.
+- Nav "Book a Call" (`ZZZuwZQQo`, text `tDSdKzNgO`): deliberately left **original** (fill token `41f2697d…`, 1px border token `dff34299…`, no hover). The user tried blue fill and blue border and rejected both.
+- Social share image: a 1200×630 blue version is in the kit (`generators/blue-theme/social/`), **not uploaded**. Uploading needs an upload route the agent workspace couldn't reach; Framer also needs PNG/JPG for social images.
+
+---
+
+## 12. Changes made on the blue branch (2026-11-26/27)
+
+### 12.1 Home page (`augiA20Il`, container `ST5qNPzGj`)
+Section order at the end of the page: … `ExTFamPoa` divider → `Yyo7JTKg8` "Why Vedison?" → `tmtTDXiBe` CTA ("Let's build something that stays up…") → `c7m9Vzbzu` divider → `f6aQmRkqm` **blog section (must stay last)**. The user removed the divider between "Why Vedison?" and the CTA.
+- **Blog preview section** `f6aQmRkqm` (added): header `eh93sWfUH` (no fill, title "Latest from the blog" with eyebrow "Blog"), list `kK5mvFHOI` limit 3 sorted by Publish Date (`izEsDHJ7T`) desc, item `EuB9REVuG` space-between, post-info `V91vexKqQ` padding-top 10.
+- **CTA, home only:** `tmtTDXiBe` is an instance of the shared component `eEWSU5BO7` (Global Components/section-cta). Two **home-only variants** were added: `ynTPsNXBj` "desktop-solid" and `IL1YuRFtO` "mobile-solid". Home desktop uses desktop-solid; tablet and phone use mobile-solid. Other pages keep the original `desktop`/`mobile` variants (with the blue radial glow).
+  - Solid variants: root fill and `trial-cta` fill = Night Sky – 00; `pricing-cta` fill = **null** (see 13.4).
+  - desktop-solid is a **3-column grid**: `pricing-cta` spans 2 columns, `trial-cta` 1, so its divider lines up with the column lines of the "Why Vedison?" cards above at any width.
+- **"Why Vedison?" animated light:** layer `wJKSLycf4` "bg-light (test)" (absolute, full size, clip) inside card grid `a7E4_Xwyd` (overflow `clip`; originally `visible`). It contains the code component **AnimatedGlow** (`AnimatedGlow.tsx`, instance `Ygfr7CAtG`). The user wants it **animated**. To remove the effect entirely: delete `wJKSLycf4` and set `a7E4_Xwyd` overflow back to `visible`.
+- Header `XNCKaHlcI` fill = Night Sky – 00 (the user asked for "a bit darker", then said "too dark"; current value is the accepted one).
+
+### 12.2 Site-wide
+- **Footer instances** (`hvgDmQ29g`) on every page: height was a fixed 370px on 10 pages while the content needs ~407px, so the footer spilled below the page. All are now `height: auto` (primary + replicas). This also fixes the footer overlapping content on phone/tablet.
+- **Project cards** `l3IB42AZ1`: stackDistribution space-between, no gap; footer `BMgPsc5av` padding-top 44px. (Setting the top block to 1fr collapsed the cards; don't.)
+- **Custom code** (Site Settings → Custom Code, parent `customCodeScope`):
+  - `DngEOuEXx` "Form autofill colors" (original).
+  - `sUBwOtb2D` **"Dark background render fix"**: adds an invisible 1px stripe pattern (0.6% white on alternate rows) as `background-image` on `html, body, #main > div` (the page root). Its `[data-framer-name=…]` selectors match nothing on the published site; they're harmless. Colours are unchanged. Purpose: see 13.1. **Status: waiting for the user to republish and confirm.** If it doesn't help, delete it.
+- Code files: `Physics.tsx` (pre-existing), `AnimatedGlow.tsx` (new).
+
+### 12.3 Forms
+The original forms couldn't take a destination (broken config). Each was **duplicated** (the copy gets a fresh config), the destination set to **pouya.vedadiyan@gmail.com**, checked on all breakpoints, and the original removed. Contact `uOBHKf9OM`, careers `NAKmrP_sg`. Use `getFormDestinations` / `patchFormDestinations`.
+
+---
+
+## 13. Tricks, caveats and lessons (read before touching anything)
+
+### 13.1 Dark-background bands and the "black strip" (unresolved as of writing)
+Symptom on the user's screens (Mac, and also a different logged-out PC; Safari, Chrome, Opera, Framer preview): large dark areas show **lighter and darker bands** that move while scrolling, and a darker ~15–18px strip under the footer at the bottom of some pages (e.g. /features, /oss-premium).
+- **It does not appear in any screenshot the agent can take inside the page**: Framer `tree.screenshot`, `api.screenshot(url)`, or the Claude built-in browser. Those all render one flat image. Only a capture of the real screen shows it. To see what the user sees, use computer use on their Safari/Chrome/Opera. Browsers are **read-only** there: the user has to navigate and scroll, and you take `computer_app_screenshot`.
+- Verified **not** the cause: the page DOM. scrollHeight equals the page root height at 9 widths from 1200 to 1920; nothing sits below the footer; no horizontal overflow; no overlay elements.
+- Causes found and fixed so far:
+  1. Animated lights using Framer `loopEffect` (transform/scale) → separate GPU layers → banding. Replaced with **AnimatedGlow**, which animates `background-position`/`background-size` (repaint only, no transform layers) and respects `prefers-reduced-motion`. Don't go back to loopEffect for big glows.
+  2. Footer fixed height 370px overflowing the page → lighter region under the page. All footers are now auto.
+  3. In Safari a gradient fill inherited by a variant (`radial-gradient(9,9,9 → 9,9,9)`) drew darker than the same solid colour. Fixed by setting that layer's fill to null and letting the solid parent show through.
+- Current theory for what remains: browsers on macOS hand large *flat* single-colour areas to the OS as solid-colour layers, which come out a shade different from textured areas. The **"Dark background render fix"** snippet (12.2) is the attempted fix. Next steps if it fails: get a real-screen screenshot from the user, compare with the live main site (vedison.io/features) at the same scroll position, and bisect the blue-branch changes.
+- Things that made the user angry here (don't repeat): blaming the browser or the display, "it's Framer's toolbar", "it's cached", asking them to run console code, and **changing colours**. Take the user's observation as fact and fix it on the site.
+
+### 13.2 Framer exec API: correct call shapes
+- `tree.insert(type, tempId, { parent, ...attrs })`. The real id comes back in `renamedIds`. Example: `tree.insert("FrameNode", "x", { parent: "ST5qNPzGj", ... })`.
+- `tree.patch(id, attrs)`: one node per call (an array is rejected).
+- `tree.move(id, parentId, index)`.
+- `tree.duplicate(id, tempNewId)`. Duplicating a **component variant** inside a component creates a new variant (then rename it, give it a canvas position, set instances with `$control__variant: "<variantId>"` per breakpoint replica).
+- `tree.remove(id)`. `tree.get(id)` is synchronous. `tree.getNodesOfTypes("ComponentInstanceNode")` takes a string. `tree.getRect` often returns unmeasured 200×200 rects; use screenshots instead.
+- Tokens are nodes: `tree.get("<tokenId>")` → `{ name, light }`; patch `{ light: "rgb(…)" }`.
+- Custom code: `tree.insert("CustomCodeNode", id, { parent: "customCodeScope", name, placement: "headEnd", loadMode: "once", pageIds: [], code })`.
+- Code components: `api.files.create(path, src)` / `write` / `read`. The result lists the component id (`codeFile/…:default`) and TypeScript diagnostics. Fix TS errors (e.g. type style objects as `CSSProperties` from react). Insert with `tree.insert("ComponentInstanceNode", id, { parent, component: "<codeFile id>", … })`.
+- Publishing info: `api.publishing.status()` (read only). **Never call publish.**
+- Branches: `tree.listBranches()`, `tree.getActiveBranch()`; `switchBranch` exists. Always confirm the active branch first.
+- `api.store` / `api.load` values can vanish between programs. Re-read state from the tree instead.
+
+### 13.3 Breakpoints and replicas
+- Replica ids are `<prefix><primaryId>`. Prefixes (tablet, phone): Home `X6BV_pS0L`, `j7elMKdVR`; Services `ONaprs0Tt`, `pPpCTMhA7`; About `RwIqTaJgi`, `UpziHveKr`; OSS Premium `zgiVE24w0`, `d0ozUO44t`; Contact `VVQY0ck2Z`, `u_BeAraqX`; Careers detail `AWFDogXME`, `E7_QYNxO3`; Projects `dKf1gHaUm`, `hW7elGne5`.
+- Inserting/moving on the primary propagates to replicas. Always verify the order on all three.
+- Absolutely positioned nodes need **px pins**; % pins are rejected.
+- In a horizontal stack, `2fr`/`1fr` widths do **not** split proportionally when content has a min width. Use a **grid** with `gridColumnCount` + `gridItemColumnSpan` for exact alignment.
+
+### 13.4 Variants and gradients
+- Framer interpolates fills between variants. If the base variant has a gradient and another variant sets a solid colour, the live page renders a *gradient of that colour*, which Safari draws darker than a flat fill. For "solid" variants, set the gradient layer's fill to **null** and put the solid colour on the parent.
+- Shared components (CTA, footer, nav) are used on many pages. For a page-only change, add a variant and switch only that page's instances. Don't edit the shared variant.
+
+### 13.5 Assets and network
+- The agent workspace **cannot reach** framerusercontent.com or mcp.framer.com (403), so curl uploads fail. Upload via `assetReference("data:image/svg+xml;base64,…")` inside `exec`, in the **same program** that uses it. Large PNGs are impractical this way, so the nav cards were rebuilt as SVG.
+- To read a live SVG, `fetch()` it **inside exec** (not from the shell).
+- Framer shortens colours inside SVGs (`#0099FF` → `#09F`). Regexes must match both.
+- WebFetch can read the branch preview URL; the shell can't.
+
+### 13.6 Verification workflow the user expects
+- After every change: screenshots of desktop, tablet and phone. Check alignment, equal margins on all sides, overflow, borders.
+- Linter false positives (ignore): "Ground nodes overlap" (unmeasured rects), icon "variant does not match breakpoint", negative "siblings too close" spacing, clipping warnings on the intentional light layer.
+- For anything about how the live page *looks* (colours, banding, gaps), framer screenshots are not enough. Check the real screen via computer use (13.1).
+
+### 13.7 Computer use on the user's Mac (setup that worked)
+1. Claude desktop → Settings → **Capabilities** (or Settings → System, under "This computer") → **Enable computer use** on. Restart Claude (Cmd+Q).
+2. macOS: Privacy & Security → **Screen & System Audio Recording** → add Claude (+) and turn it on; **Accessibility** → add Claude and turn it on. The quickest way to open the Accessibility pane is Terminal: `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"` (pasting it in Safari's address bar sends it to Google).
+3. Then `computer_resolve_access` → `computer_request_access`. Browsers are granted **read-only** (screenshots only).
+
+### 13.8 Working with this user
+- Do exactly what's asked; no extras; ask before anything irreversible (publish, merge, CMS, colours).
+- When they report a visual bug, believe it; don't argue about the cause. Reproduce it on their screen, fix it, and keep the design (colours, layout) unchanged unless they ask.
+- Keep reports short: what changed, where, what's pending; say "blue branch only, main untouched, nothing published".
+
+---
+
+## 14. Open items (as of 2026-11-27)
+
+1. **Dark-background banding / strip under the footer** (13.1): waiting for the user to republish and check the "Dark background render fix". Not confirmed fixed.
+2. **Which branch to continue on**: `blue-stable` vs `neon-facet` (the old blue id `mh4680dp8` is gone). Ask.
+3. **CMS covers** (projects + blog) are still orange. Recolour only after explicit approval.
+4. **Social share image**: blue version ready (kit), not uploaded.
+5. **Merge blue → main**: only when the user explicitly asks.
+6. Still open from section 7: Turnstile site key, form email verification, blog auto-publish, Software Engineering card languages, security claims on /features.
