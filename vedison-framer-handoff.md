@@ -2,13 +2,13 @@
 
 Attach this file **and `vedison-image-kit.zip`** at the start of the new chat and say: "Continue working on my Framer site using this handoff. Use the image kit for any new images."
 
-For the **hero nebula animation** or the light-mode **Day Sky**, also attach **`vedison-nebula-animation.zip`**. Sections 15 and 17.4 and `nebula/README.md` explain them.
+For the **hero nebula animation** or the light-mode **Day Sky**, also attach **`vedison-nebula-animation.zip`**. Sections 15, 17.4 and **19** and `nebula/README.md` explain them. **The nebula is now a code component (`NebulaCanvas.tsx`), not a Framer shader (section 19).**
 
 For anything to do with **light mode**, read **section 17** and `generators/light-theme/README.md` in the image kit.
 
 There is one **optional feature that is NOT on main**: a sliding client-logo strip in the home hero, on branch **trusted-by-stripe**. Read **section 18** before touching the hero. The files are in `vedison-nebula-animation.zip` → `nebula/optional-logo-strip/`.
 
-> **This file describes the `main` branch only, as checked on 2026-11-29 (after the light-theme branches were merged: light mode, theme toggle, light CMS/nav images, Day Sky hero, dark-as-default; updated after the sunbeam branch vivid-dune was merged; re-checked 2026-11-30: main unchanged, 0 unpublished changes).** Section 18 is the one exception: it describes an optional feature on a branch, not main. Every node id, colour and setting below was read from main. Ignore any other branch you see in the project; they are old backups or experiments. Start new work from main (section 9).
+> **This file describes the `main` branch only, as checked on 2026-11-29 (after the light-theme branches were merged: light mode, theme toggle, light CMS/nav images, Day Sky hero, dark-as-default; updated after the sunbeam branch vivid-dune was merged; **updated 2026-11-30 after the nebula rebuild (branch nebula-rebuild) and the ring-contrast follow-up (branch nebula-contrast) were merged: the hero nebula is now the code component `NebulaCanvas.tsx`, section 19**; re-checked 2026-12-01: main had 0 unpublished changes).** Section 18 is the one exception: it describes an optional feature on a branch, not main. Every node id, colour and setting below was read from main. Ignore any other branch you see in the project; they are old backups or experiments. Start new work from main (section 9).
 
 ---
 
@@ -288,7 +288,7 @@ Section order at the end of the page: … `ExTFamPoa` divider → `Yyo7JTKg8` "W
   - `qiRgJX4nS` "Preload dark background" and `NhMvqT7hM` "Page loader": the loading screen (11.5).
   - `sUBwOtb2D` **"Dark background render fix"**: adds an invisible 1px stripe pattern (0.6% white on alternate rows) as `background-image` on `html, body, #main > div` (the page root). Its `[data-framer-name=…]` selectors match nothing on the published site; they're harmless. Colours are unchanged. Purpose: see 12.1. **Status: waiting for the user to republish and confirm.** If it doesn't help, delete it.
 - `F9TTM8TSC` **"Theme toggle (manual light/dark)"** (headStart): theme script and all light/dark token CSS (17.1).
-- Code files: `Physics.tsx` (falling-shapes component, instance `hRtL5FOZ4` in section-features-02), `AnimatedGlow.tsx`, `ThemeToggle.tsx`, `LightModeImage.tsx`. Shaders: `NebulaLite.ts`, `DaySky.ts`, plus `SunLite.ts` (old, unused, safe to delete only if the user agrees).
+- Code files: `Physics.tsx` (falling-shapes component, instance `hRtL5FOZ4` in section-features-02), `AnimatedGlow.tsx`, `ThemeToggle.tsx`, `LightModeImage.tsx`, **`NebulaCanvas.tsx` (the hero nebula, section 19)**. Shaders: `DaySky.ts` (live), `NebulaLite.ts` (**no longer used on the hero**; kept as the source of the maths), plus `SunLite.ts` (old, unused). Delete unused files only if the user agrees.
 
 ### 11.3 Forms
 The original forms couldn't take a destination (broken config). Each was **duplicated** (the copy gets a fresh config), the destination set to **pouya.vedadiyan@gmail.com**, checked on all breakpoints, and the original removed. Contact `uOBHKf9OM`, careers `NAKmrP_sg`. Use `getFormDestinations` / `patchFormDestinations`.
@@ -296,11 +296,13 @@ The original forms couldn't take a destination (broken config). Each was **dupli
 ### 11.4 Hero nebula animation (replaced the blue star)
 - Shown only in dark mode (it has elementId `vd-nebula`; the theme CSS hides it in light mode, where the Day Sky shows instead, 17.4).
 - Layer `d0Beaqvsf` "star-clip" inside `WbTF53cgn` hero-section: absolute, centred (`centerAnchorX/Y` 50%), 856×513, **overflow hidden**, zIndex 0. Replicas `X6BV_pS0Ld0Beaqvsf`, `j7elMKdVRd0Beaqvsf`.
-- Its only child is now **ShaderNode `RcZDbiUrv` "nebula"** (width/height 100%, left/top 0), shader **`shader/iu4sWuP:default`**, file **`NebulaLite.ts`** (title "Nebula Lite").
+- **blendingMode `normal`** on the clip and all replicas (it was `lighten` before 2026-11-30; don't bring that back).
+- Its only child is now the **code component instance `h1zKJ1bY4` "nebula"** (component `codeFile/sU6wYlJ:default`, file **`NebulaCanvas.tsx`**), absolute, left/top 0, width/height 100%. Replicas `X6BV_pS0Lh1zKJ1bY4` (tablet), `j7elMKdVRh1zKJ1bY4` (phone).
+- Before 2026-11-30 the child was ShaderNode `RcZDbiUrv` (`NebulaLite.ts`, `shader/iu4sWuP:default`). It was **removed** because Safari and Firefox rendered it with a darker box and a flat blue glow. See section 19.
 - The old star children (`cCyaWr08D` star-halo, `w41QhmrzD`, `WAWvKQkNY`, `enRAUS5fd` and the flame PNGs) were **removed**.
 - The look: a glowing blue core near the top right, tilted rings around it that **rotate in alternating directions**, and a vapor column rising from the core. It is **pure GLSL code**. The user forbade any pre-made image for this ("Must be pure JS/CSS"). The reference image was used only to fit numbers.
-- Instance control values: **speed 1.5, spin 1.25** (raised on 2026-11-29 so the motion is noticeable; 2.2 was "too fast"), detail 1, **streaks 0**, vapor 1, brightness 1, **offsetX 0.22, offsetY 0.05** (moves the core up-right, away from the hero text), zoom 1, edge 0.72, background `#0C0C0C`.
-- Full details, data and tools: **section 15** and `nebula/README.md`.
+- Instance control values (on `h1zKJ1bY4`, same as the old shader): **speed 1.5, spin 1.25** (raised on 2026-11-29 so the motion is noticeable; 2.2 was "too fast"), detail 1, **streaks 0**, vapor 1, brightness 1, **offsetX 0.22, offsetY 0.05** (moves the core up-right, away from the hero text), zoom 1, edge 0.72, background `#0C0C0C`.
+- Full details, data and tools: **sections 15 and 19** and `nebula/README.md`, `nebula/canvas/README.md`.
 
 ### 11.5 Page loader (no white flash while loading)
 Two site-wide CustomCodeNodes (`pageIds: []`, `loadMode: "once"`). Full code is in section 16. In light mode the theme CSS turns the loader background white (17.1).
@@ -387,9 +389,9 @@ Symptom on the user's screens (Mac, and also a different logged-out PC; Safari, 
 
 ---
 
-## 14. Open items (as of 2026-11-29)
+## 14. Open items (as of 2026-11-30)
 
-0. **Branches:** all feature branches (nebula, loader, nav hover, light theme: coral-foil, azure-river, muted-tide, sunbeam: vivid-dune) are **merged into main** and no longer exist. Other branches (backup, stable, backup-2 … backup-6, blue) are old; don't touch them.
+0. **Branches:** all feature branches (nebula, loader, nav hover, light theme: coral-foil, azure-river, muted-tide, sunbeam: vivid-dune, black-box fix: plush-fjord, Safari/Firefox nebula fix: nebula-rebuild, ring contrast: nebula-contrast) are **merged into main** and no longer exist. Other branches (backup, stable, backup-2 … backup-6, a second "backup-6" `b1tsvsmou`, blue) are old or the user's own; don't touch them.
 
 1. **Nav dropdown scroll:** while the mouse is over an open nav dropdown (Services or Company), the mouse wheel must not scroll the page. Not done. Work on a new branch from main, on the existing dropdown frames `Z83lw87PG` / `OaMuB_eEu` (don't componentise them, see 12.2), and **test in a real browser on the Preview URL with a real wheel** (built-in browser or Claude in Chrome) before reporting it fixed.
 2. **Dark-background banding / strip under the footer** (12.1): the "Dark background render fix" snippet is on main; the user hasn't confirmed it fixed.
@@ -401,14 +403,17 @@ Symptom on the user's screens (Mac, and also a different logged-out PC; Safari, 
 8. **Software Engineering card** on /features says "Go, C#, and TypeScript"; asked whether to change it to the full language list. No answer yet.
 9. The user should confirm the security promises on /features are accurate.
 10. **Leftover variable:** nav-card component `eQXsKWSFk` has an unused variable "Image (light mode)" `LL5UcWFWj`. The API can't remove it; the user can delete it in the Framer UI. It does nothing.
-11. **Unused shader file:** `SunLite.ts` (`shader/D_A0CG2`, the earlier orange sun) is no longer on any page. Delete it only if the user agrees.
-12. **Optional logo strip (branch trusted-by-stripe, section 18):** not merged. It needs the real client names and logos from the user before it can go live; never invent clients. Merge only when the user asks.
+11. **Unused shader files:** `SunLite.ts` (`shader/D_A0CG2`, the earlier orange sun) and, since 2026-11-30, `NebulaLite.ts` (`shader/iu4sWuP`, replaced on the hero by `NebulaCanvas.tsx`) are no longer on any page. Delete them only if the user agrees. Keep a copy of `NebulaLite.ts` (it's in the nebula zip), because the component is built from it.
+12. **Optional logo strip (branch trusted-by-stripe, section 18):** not merged, and **out of date**: it still has the old nebula ShaderNode and a shader change that breaks Safari. It needs the real client names and logos from the user, and a rebuild from main (section 18.2 warning). Never invent clients. Merge only when the user asks.
+13. **Day Sky (light mode)** still uses a Framer ShaderNode that paints its full rectangle fading to white. The user hasn't reported a box in light mode. If Safari or Firefox ever show one, apply the section 19 approach: a code component with transparent output.
 
 ---
 
 ## 15. Hero nebula: how it was built and how to change it
 
 Everything is in **`vedison-nebula-animation.zip`** (folder `nebula/`). Read `nebula/README.md` for the file list and commands.
+
+> **Since 2026-11-30 the maths below runs inside the code component `NebulaCanvas.tsx`, not the Framer ShaderNode.** The model, data and controls are unchanged; only the host and the final output lines changed. Read section 19 before changing anything here; 15.4 "Changing it" is superseded by 19.4.
 
 ### 15.1 Model (all maths, no textures)
 The shader recreates the user's reference image (`nebula/reference/original_reference.png`) from fitted numbers:
@@ -435,7 +440,7 @@ The shader recreates the user's reference image (`nebula/reference/original_refe
 | edge | 0.72 | where the edge fade starts (0–1 of half size) |
 | background | `#0C0C0C` | fade colour (must stay the page colour) |
 
-`resolutionScale: "performance"` (0.75×).
+Old ShaderNode: `resolutionScale: "performance"`. The code component renders at CSS size × min(devicePixelRatio, 1.5).
 
 ### 15.3 Lessons (don't repeat)
 - **The first "heavy" version hung the user's browser** (they had to delete the branch). It had 128 Gaussians and an 8,695-float const array (M = 18, DR = 0.006). The lite version is ~11× cheaper per pixel. Keep const arrays to about 1k floats and Gaussians to about 24.
@@ -446,8 +451,8 @@ The shader recreates the user's reference image (`nebula/reference/original_refe
 - The canvas screenshot of the hero does show the shader, after a 2–3 second wait.
 - The user wanted **identical shape and detail** to the reference, **rotating disks in different directions**, and **no images**. Never present a loose look-alike, and never use the reference PNG as a texture.
 
-### 15.4 Changing it
-- Small tweaks (position, speed, brightness): change the control on `RcZDbiUrv` on a new branch from main.
+### 15.4 Changing it (old ShaderNode workflow, superseded by 19.4)
+- Small tweaks (position, speed, brightness): change the control on the nebula instance (now `h1zKJ1bY4`) on a new branch from main.
 - Changing the model: edit `nebula/shader/lite_template.glsl` / `lite_controls.ts`, regenerate with `python3 nebula/shader/genlite.py nebula/data/gauss_s12_k24.json nebula/data/rt_M3_dr0.012.json NebulaLite.ts`, preview locally with `nebula/tools/harness.py`, then `api.files.write("NebulaLite.ts", src)` on the branch and check desktop, tablet and phone. The repo copy of `NebulaLite.ts` is byte-identical to main (checked with a hash on 2026-11-28).
 
 ---
@@ -601,6 +606,8 @@ Dark images are untouched; light copies are shown on top **only in light mode** 
   The hero sizes stay 460 / 498. On phone the strip sits just under "Book a Call".
 - The clips and text keep main's tablet/phone positions (their replicas have their own `top: 0` / relative layout).
 
+**Warning (2026-11-30): this branch is now out of date with main's hero.** Main replaced the ShaderNode `RcZDbiUrv` with the code component `NebulaCanvas.tsx` (section 19). trusted-by-stripe still has the old ShaderNode with the straight-alpha shader below, which **broke in Safari** (solid blue sheet with black holes). Before shipping the strip, redo it from main (or bring main's nebula into the branch) and drop this shader change.
+
 **Nebula shader change (branch only, file `NebulaLite.ts`):** see 18.3. The branch file is `nebula/optional-logo-strip/NebulaLite_transparent-edges.ts` (12,776 chars, SHA-256 `481335f927cda852…`). Main's file is unchanged (`fe93efb631cf9fd5…`). **If trusted-by-stripe is merged, this shader change goes to main too.** That is intended, because it also prevents the black box on main.
 
 ### 18.3 The "black box" problem and its fix
@@ -645,5 +652,80 @@ Most likely explanation (unconfirmed): the user was in **Framer's built-in Previ
 1. Get the real client list and logo files from the user (monochrome SVG, ideally a light and a dark variant).
 2. Replace the 8 placeholder slots on trusted-by-stripe. Keep the strip height at 113 px on desktop.
 3. Check the published preview at 1440×900 in both themes, waiting more than 10 s. Also check tablet and phone.
-4. Merge only when the user asks. The merge includes the NebulaLite transparent-edge change.
+4. Merge only when the user asks. **Do not merge the branch as it is:** its NebulaLite transparent-edge change and ShaderNode are obsolete (see the warning in 18.2 and section 19). Rebuild the strip on a fresh branch from main.
 
+---
+
+## 19. Nebula in Safari and Firefox: the problem, the fix (on main since 2026-11-30), and mistakes to avoid
+
+### 19.1 Symptom
+On the user's Mac, **Safari and Firefox** showed the hero nebula differently from Chrome/Opera:
+- the glow ran into the top-right edge of the box with a **hard line**;
+- the box was a **darker rectangle** than the tiles and page around it;
+- the vapour/glow looked like a **flat "solid blue"**.
+
+Measured on the user's own screenshot: inside the box 15/255, the tiles and page next to it 30–36. In Chrome the box and page were both 30, so it blended in.
+
+### 19.2 Cause
+The old Framer ShaderNode (`NebulaLite.ts`) painted the **whole 856×513 rectangle**, fading to a solid `#0C0C0C`. It then relied on the clip's **`mix-blend-mode: lighten`** to hide that rectangle against the page. Safari and Firefox don't composite that WebGL box plus blend the way Chrome does, so the box's own near-black showed as a darker rectangle with hard edges. Against that darker frame, the glow read as flat blue.
+
+### 19.3 Fix (merged to main from branch nebula-rebuild)
+- New code component **`NebulaCanvas.tsx`** (component `codeFile/sU6wYlJ:default`). The current file on main has SHA-256 `092dd165e3c1aa83…` (after 19.7); the first version was `961c47d83adba179…`. It creates its **own WebGL2 canvas** and runs the **same NebulaLite fragment shader**, so the maths, controls and look are unchanged.
+- Only the last lines of the fragment shader differ. The output is **transparent and premultiplied**, with the context set to `premultipliedAlpha: true`. Only light brighter than the page colour is drawn. The page shows through everywhere else, so there is **no box and nothing to mismatch**. The exact formula is in 19.7 (the first version's formula was replaced there).
+- Instance `h1zKJ1bY4` replaced ShaderNode `RcZDbiUrv` inside the clip `d0Beaqvsf`. The clip and its replicas were set to **`blendingMode: normal`**.
+- Checked before merge:
+  - Old and new drawn at the same moment on the live page in a Chrome engine differed by **2/255 on average** (p99 13).
+  - The editor screenshot showed no box edge (page 12, box edge 11–12).
+  - The user then checked Safari and Firefox and said **"Fixed"**.
+- Source and rebuild tools: `vedison-nebula-animation.zip` → `nebula/canvas/` (`NebulaCanvas.tsx`, `canvas_tpl.txt`, `gen_canvas.py`, README).
+
+### 19.4 Changing the nebula now
+- **Small tweaks:** change the `$control__*` values on `h1zKJ1bY4` (replicas inherit them) on a new branch from main.
+- **Maths changes:**
+  1. Edit `nebula/shader/NebulaLite.ts` (or its generator).
+  2. Rebuild with `python3 nebula/canvas/gen_canvas.py NebulaCanvas.tsx`.
+  3. Run `api.files.write("NebulaCanvas.tsx", src)` on the branch.
+- **Checking:** `evaluateFiles` can't render code components. Use `nebula/tools/harness.py` on the `.ts`, `tree.screenshot("WbTF53cgn")`, and the built-in browser on the published branch preview.
+- **Keep these:** the exact transparent output (19.7), `premultipliedAlpha: true`, the pixel density `max(devicePixelRatio × 0.75, 1)`, the bottom-up `v_uv` (`a_pos.y*0.5+0.5`; the top-down mapping draws it upside down), and blend `normal`.
+
+### 19.5 What did NOT work (don't repeat)
+Each of these got "no change" or made it worse:
+1. `precision highp` in the shader, and rewriting the vapour noise so its inputs stay small. That wasn't the cause.
+2. `resolutionScale: 1` on the ShaderNode.
+3. Computing UVs from `gl_FragCoord / u_resolution`, on the theory that the quad was stretched. It wasn't.
+4. CSS edge masks on the clip.
+5. **Straight-alpha output on the Framer ShaderNode** (its canvas is `premultipliedAlpha: false`). Safari then showed a **solid blue sheet with black holes**: it ignored the alpha. Framer's own shader canvas can't be made reliably transparent; host the shader yourself, as the code component does.
+6. A Firefox/Safari-only code override with an SVG colour-curve filter on the clip.
+7. A Firefox-only site-wide CSS snippet lifting all dark-theme grey tokens. The user hated the **grey layer** ("remove that gray layer you added").
+8. Explaining the issue as "Firefox colour management" and offering options instead of fixing it. The user wants a fix, not a diagnosis.
+
+### 19.6 Lessons for working with this user on visual bugs
+- **Look at what they see.** Computer use can view their browsers read-only:
+  1. `computer_resolve_access` → `computer_request_access` for Firefox, Safari, Chrome and Opera at tier "read".
+  2. `computer_app_screenshot` / `computer_app_zoom`.
+  3. Measure pixels with PIL on the saved screenshot.
+  
+  Their uploaded screenshots are in `/mnt/user-data/uploads/` (newest by time). Compare the same region in a working and a broken browser before changing code.
+- Firefox and WebKit can't be installed in the workspace (Playwright CDN blocked; installing Firefox from conda-forge was refused by the safety check). Verification in those browsers needs the user's machine and a **published** branch preview. You must never publish; ask them to publish, then look at their windows yourself.
+- Don't ask questions once the user says "Don't ask questions". Make a new branch from main for each attempt. The user deletes branches that fail, so recheck `listBranches()` at the start of each turn.
+- After `switchBranch`, re-read and hash files before editing (stale reads happen).
+
+### 19.7 Ring contrast follow-up (branch nebula-contrast, merged 2026-11-30)
+- **User feedback** on the first rebuild: "The old version (in backup-6) has a bit wider rings and would stand out a bit more."
+- **What backup-6 showed:** both branches named backup-6 (`qgromg5es`, `b1tsvsmou`) show main's content in the editor, and neither has a published preview (404). So the comparison was made against the old shader maths, not the branch.
+- **Cause:** the first transparent formula (`col = max(c − page, 0)·edge`, `alpha = max(col)`) composites to `c − page·alpha`. That is slightly darker than the old `lighten` result `max(c, page)`: on average 2.3/255, up to 11/255, in the bright parts. So the rings had a little less contrast.
+- **Fix (exact):** with page colour `pg`:
+  - `ce = mix(pg, clamp(c·brightness), edgeFade)`
+  - `oa = max channel of max(ce − pg, 0) / (1 − pg)`
+  - `pm = max(ce, pg) − pg·(1 − oa)`
+  - `fragColor = vec4(clamp(pm, 0, oa), oa)` (premultiplied)
+  
+  Over the page this equals `max(ce, pg)`, i.e. the old look. Measured in a Chrome engine at t = 5, 20 and 40 s: mean difference 0.3/255, max 1/255. The first formula was 2.3 and 11.4.
+- **Pixel density:** Framer's runtime uses `max(devicePixelRatio × resolutionScale, 1)`, and `"performance"` = 0.75. The component now uses `max(devicePixelRatio × 0.75, 1)` instead of `min(devicePixelRatio, 1.5)`. That's the same on a Mac (DPR 2 → 1.5). On DPR 3 phones it's now 2.25, as before.
+- **Variable names:** inside the fragment shader, don't name new variables `C`, `S`, `R`, `P`, `q` or `t`; the nebula maths already uses them. `C` caused a "redefinition" compile error during testing.
+- **How to measure old vs new without the user:**
+  1. Fetch the page's code module that contains `ringSpin`.
+  2. Take the fragment up to `vec2 ev = …`.
+  3. Render each output variant in an offscreen WebGL2 canvas (`preserveDrawingBuffer`, `readPixels`).
+  4. Composite in JS: old = `max(v, 12)`, new = `v + 12·(1 − a)`.
+  5. Diff the two.
